@@ -1,0 +1,84 @@
+// Your profile: Puzzlix rating, rank, rating graph, per-game ratings and your hardest solve.
+import * as site from './site.js';
+import { tierOf, fmtRating } from './rating.js';
+import { mountSignIn } from './account.js';
+
+const $ = (id) => document.getElementById(id);
+const mode = site.siteMode();
+const viewing = new URLSearchParams(location.search).get('u'); // someone's public profile
+const gameOf = (slug) => site.ALL_GAMES.find((g) => g.slug === slug) || { title: slug, icon: '🧩' };
+
+function graph(history) {
+  if (history.length < 2) return `<h2>Rating history</h2><p>Your graph appears after a couple of rated games.</p>`;
+  const W = 600;
+  const H = 180;
+  const pad = 30;
+  const rs = history.map((h) => h.r);
+  const lo = Math.floor((Math.min(...rs) - 20) / 50) * 50;
+  const hi = Math.ceil((Math.max(...rs) + 20) / 50) * 50;
+  const x = (i) => pad + ((W - pad - 8) * i) / (history.length - 1);
+  const y = (r) => 8 + ((H - 28) * (hi - r)) / (hi - lo || 1);
+  const pts = history.map((h, i) => `${x(i).toFixed(1)},${y(h.r).toFixed(1)}`).join(' ');
+  const grid = [lo, Math.round((lo + hi) / 2), hi]
+    .map((v) => `<line x1="${pad}" x2="${W - 8}" y1="${y(v)}" y2="${y(v)}" class="pr-grid"/><text x="${pad - 6}" y="${y(v) + 4}" text-anchor="end" class="pr-axis">${v}</text>`)
+    .join('');
+  const last = history[history.length - 1];
+  return `<h2>Rating history</h2>
+    <svg viewBox="0 0 ${W} ${H}" class="pr-svg" role="img" aria-label="Rating over your last ${history.length} games">
+      ${grid}
+      <polyline points="${pts}" fill="none" stroke="var(--tier)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${x(history.length - 1)}" cy="${y(last.r)}" r="5" fill="var(--tier)"/>
+      <text x="${pad}" y="${H - 4}" class="pr-axis">${site.prettyDate(history[0].date)}</text>
+      <text x="${W - 8}" y="${H - 4}" text-anchor="end" class="pr-axis">${site.prettyDate(last.date)}</text>
+    </svg>`;
+}
+
+async function load() {
+  const nick = site.getNick();
+  try {
+    const p = await site.api(viewing ? `/profile?u=${encodeURIComponent(viewing)}` : `/profile?player=${site.playerId(mode)}`);
+    if (viewing) document.title = `${p.nick} · Puzzlix`;
+    const all = p.ratings.all;
+    if (!all) {
+      $('pr-main').innerHTML = `<h2>${site.esc(nick || 'You')}</h2><p>Finish today's puzzles to get your rating. Everyone starts at <b>1,000</b>.</p><p><a class="pf-btn" href="../">Play now</a></p>`;
+      return;
+    }
+    if (!viewing) site.saveRating(all, mode);
+    const t = tierOf(all.r);
+    document.body.style.setProperty('--tier', t.color);
+    const solveRate = p.games ? Math.round((100 * p.wins) / p.games) : 0;
+    const hardest = p.hardest ? `${gameOf(p.hardest.game).icon} ${site.esc(gameOf(p.hardest.game).title)}, ${site.prettyDate(p.hardest.date)} (rated ${fmtRating(p.hardest.r)})` : '–';
+    $('pr-main').innerHTML = `
+      <div class="pr-head"><div><small>${site.esc(p.nick || nick || 'Player')}</small><b class="tier">${fmtRating(all.r, all.provisional ? 999 : 0)}</b><span class="pr-tier">${t.name}</span></div></div>
+      ${all.provisional ? `<p class="lg-small">The <b>?</b> means your rating is still settling. It moves a lot for your first games.</p>` : ''}
+      <div class="pr-stats">
+        <div><b>${p.rank ? `#${p.rank.toLocaleString()}` : '–'}</b><small>World rank</small></div>
+        <div><b>${fmtRating(all.peak)}</b><small>Peak</small></div>
+        <div><b>${p.games}</b><small>Rated games</small></div>
+        <div><b>${solveRate}%</b><small>Solved</small></div>
+      </div>
+      <p class="lg-small">Hardest solve: ${hardest}</p>`;
+    $('pr-graph').innerHTML = graph(p.history);
+    const per = site.GAMES.filter((g) => p.ratings[g.slug]);
+    $('pr-games').innerHTML = `<h2>By game</h2>${
+      per.length
+        ? `<table class="lg-table lb-table">${per
+            .map((g) => {
+              const r = p.ratings[g.slug];
+              return `<tr><td>${g.icon}</td><td>${site.esc(g.title)}</td><td>${r.games} game${r.games === 1 ? '' : 's'}</td><td class="pts" style="color:${tierOf(r.r).color}">${fmtRating(r.r, r.provisional ? 999 : 0)}</td></tr>`;
+            })
+            .join('')}</table>`
+        : '<p>No games yet.</p>'
+    }`;
+  } catch (e) {
+    $('pr-main').innerHTML = viewing ? `<p>No player called ${site.esc(viewing)}.</p>` : `<p>Couldn't load your profile right now.</p>`;
+  }
+}
+
+site.setupTheme();
+if (!site.online()) $('pr-main').innerHTML = '<p>Ratings are coming soon.</p>';
+else {
+  load();
+  if (viewing) $('ac-card').hidden = true;
+  else mountSignIn($('ac-card'), load);
+}
