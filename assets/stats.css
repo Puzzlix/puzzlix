@@ -1,0 +1,53 @@
+/* The owner's stats page (/stats/). One data colour, the site's own ink and paper for everything else. */
+.st { --data: #257de0; --data-soft: color-mix(in srgb, var(--data) 12%, transparent); max-width: 1120px; }
+:root[data-theme='dark'] .st { --data: #338ced; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .st { --data: #338ced; } }
+.st h2 { font-size: 1.3rem; margin: 40px 0 4px; }
+.st h3 { font-size: .95rem; margin: 0 0 10px; }
+.st .st-sub { margin: 0 0 14px; color: var(--muted); font-size: .92rem; max-width: 70ch; }
+.st-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0 24px; border-bottom: 1px solid var(--line); margin-top: 18px; }
+.st-tile { border-top: 1px solid var(--line); padding: 16px 0; }
+.st-tile span { display: block; color: var(--muted); font-size: .85rem; }
+.st-tile b { display: block; font-size: 1.9rem; font-weight: 600; line-height: 1.2; margin: 2px 0; }
+.st-tile small { color: var(--muted); font-size: .82rem; }
+.st-tile small.up { color: var(--good); } .st-tile small.down { color: var(--bad); }
+.st-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px 40px; margin-top: 18px; }
+.st-two > *, .st-scroll { min-width: 0; }
+.st svg { display: block; width: 100%; height: auto; overflow: visible; }
+.st svg text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.st svg .grid { stroke: var(--line); stroke-width: 1; }
+.st svg .line { fill: none; stroke: var(--data); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.st svg .area { fill: var(--data-soft); }
+.st svg .col { fill: var(--data); }
+.st svg .dot { fill: var(--data); stroke: var(--bg); stroke-width: 2; }
+.st svg .hit { fill: transparent; }
+.st svg .cross { stroke: var(--line-2); stroke-width: 1; }
+.st-bars { list-style: none; margin: 0; padding: 0; font-size: .9rem; }
+.st-bars li { display: grid; grid-template-columns: minmax(0, 9.5em) 1fr auto; gap: 10px; align-items: center; padding: 4px 0; }
+.st-bars li > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-bars i { display: block; height: 14px; border-radius: 0 4px 4px 0; background: var(--data); min-width: 2px; }
+.st-bars em { font-style: normal; font-variant-numeric: tabular-nums; }
+.st-bars em small { color: var(--muted); margin-left: 6px; }
+.st-scroll { overflow-x: auto; }
+.st table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+.st th { text-align: right; font-weight: 600; color: var(--muted); font-size: .78rem; padding: 6px 10px; border-bottom: 1px solid var(--line-2); vertical-align: bottom; }
+.st td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st th:first-child, .st td:first-child { text-align: left; padding-left: 0; }
+.st td.l, .st th.l { text-align: left; }
+.st td.wrap { white-space: normal; overflow-wrap: anywhere; min-width: 220px; }
+.st details { border-bottom: 1px solid var(--line); }
+.st details summary { display: flex; gap: 12px; padding: 12px 0; cursor: pointer; align-items: baseline; }
+.st details summary b { font-weight: 600; }
+.st details summary span { color: var(--muted); font-size: .88rem; }
+.st details summary em { margin-left: auto; font-style: normal; font-variant-numeric: tabular-nums; }
+.st details > div { padding: 0 0 16px; max-width: 640px; }
+.st-none { color: var(--muted); font-size: .92rem; }
+.st-tip { position: fixed; z-index: 50; pointer-events: none; background: var(--fg); color: var(--bg); font-size: .82rem; padding: 6px 10px; border-radius: 6px; max-width: 260px; }
+/* Players to review (/review/) */
+.rv { margin: 0 0 14px; text-align: left; }
+.rv h3 { font-size: 1.1rem; margin: 0 0 6px; overflow-wrap: anywhere; }
+.rv ul { margin: 0 0 6px; padding-left: 1.2em; }
+.rv-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.rv-acts .pf-btn { min-height: 44px; }
+.rv-say:empty { display: none; }
+.st .rv td.wrap { min-width: 130px; }
