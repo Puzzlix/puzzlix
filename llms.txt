@@ -1,0 +1,40 @@
+# Puzzlix
+
+> Free daily logic puzzles in any language: crack a fruit code, light the lanterns, balance the sums. New puzzles every day, no signup. Share your score.
+
+Free daily logic puzzle games that run in any web browser. Each game gets one new puzzle per day at local midnight. The puzzles use numbers, shapes and pictures, not words, so they work in any language. No signup or install is needed; streaks and stats are kept in the player's browser. Difficulty rises through the week, from easy on Monday to expert on Sunday, and every puzzle is checked by an automatic solver that uses only the game's rules before it goes live.
+
+## Daily games
+### Easy
+- [Fruit Code](https://puzzlix.app/fruit-code/): Crack the secret row of fruits in six tries. A free daily logic puzzle with colour clues after every guess. No words, no signup, a new code every day.
+- [Lanterns](https://puzzlix.app/lanterns/): Tap a lantern to flip it and its neighbours, and light the whole board in as few taps as you can. A free daily lights out puzzle with a new board every day.
+- [Sum Square](https://puzzlix.app/sum-square/): Place each number once so every row and column adds up to its total. A free daily math logic puzzle: 3x3 most days, 4x4 on hard days. No signup needed.
+- [Trail](https://puzzlix.app/trail/): Draw one line through every square, passing the numbers in order. A free daily path logic puzzle that gets harder through the week.
+
+### Medium
+- [Balance](https://puzzlix.app/balance/): Fill the grid with circles and diamonds so every row and column is balanced, with no three in a row. A free daily logic puzzle.
+- [Pixels](https://puzzlix.app/pixels/): A free daily nonogram: use the number clues on each row and column to fill the grid and reveal a hand-drawn picture. Grows from 8x8 to 15x15 through the week.
+- [Plots](https://puzzlix.app/plots/): Divide the grid into rectangles so each one holds a single number equal to its area. A free daily logic puzzle that grows from 5x5 to 10x10 through the week.
+- [Six](https://puzzlix.app/six/): A daily 6x6 number placement puzzle. Each day adds a new twist: even squares, greater-than signs, sum cages, and all of them on Sunday.
+
+### Hard
+- [Fence](https://puzzlix.app/fence/): Draw one closed loop through the grid so every number counts its fenced sides. A free daily loop puzzle with one answer, solvable by logic, harder through the week.
+- [Haul](https://puzzlix.app/haul/): Load the van with the most valuable cargo without going over its weight or space limit. A free daily optimisation puzzle.
+- [Kakuro](https://puzzlix.app/kakuro/): A free daily Kakuro (cross sums) puzzle: fill the grid so every run adds up to its clue with no repeated digit. One answer, no guessing, harder through the week.
+- [Stars](https://puzzlix.app/stars/): Place one star in every row, column and coloured region, with no two stars touching. A free daily logic puzzle that gets harder through the week.
+
+## Two-player games
+- [Crossfire](https://puzzlix.app/crossfire/): Take numbers from the row while your opponent takes from the column. Beat the computer on the daily board or challenge a friend by link, turn by turn.
+- [Puzzle Duet](https://puzzlix.app/duet/): A free daily puzzle for two. One of you sees the row totals, the other the column totals. Solve it together over chat, or alone with the computer.
+
+## Pages
+- [Archive](https://puzzlix.app/archive/): Play every past Puzzlix daily puzzle. Missed a day? Catch up here.
+- [About](https://puzzlix.app/about/): What Puzzlix is: free daily logic puzzles with no words to know, so anyone can play in any language. How the puzzles are made and checked.
+- [Embed Puzzlix on your site](https://puzzlix.app/embed/): Put today's Puzzlix puzzle on your blog or news site for free. One line of code, a new puzzle every day.
+- [Make your own puzzle](https://puzzlix.app/make/): Make your own Puzzlix puzzle and send it to a friend as a link.
+- [The Daily Mystery](https://puzzlix.app/mystery/): One mystery word a week. Every day you play Puzzlix, you uncover one more letter.
+- [Leagues](https://puzzlix.app/leagues/): Make a Puzzlix league for your family, friends or office. Share one link, everyone's daily scores land on one board.
+
+## Optional
+- [Privacy](https://puzzlix.app/privacy.html): What Puzzlix stores about you: progress in your browser, game results with a random ID, and an account only if you choose to sign in. How to switch off usage stats and the Meta pixel.
+- [Sitemap](https://puzzlix.app/sitemap.xml)
